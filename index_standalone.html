@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jayka Restaurant | Feedback & Reviews</title>
+  
+  <!-- Font Integrations -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Playfair Display', 'serif'],
+            outfit: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Premium custom scrollbar & selections */
+    ::selection {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: #fca5a5;
+    }
+    
+    /* Elegant rotation animation for the crest helper */
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spin-slow 40s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-black text-stone-100 flex flex-col justify-between items-center relative overflow-x-hidden font-sans py-8 px-4">
+  
+  <!-- Ambient Gold & Charcoal Radial Background Glows -->
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[450px] bg-[radial-gradient(circle_at_top,_rgba(120,53,4,0.15),_rgba(67,20,7,0.03),_transparent)] rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-20 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[300px] bg-[radial-gradient(circle_at_bottom,_rgba(23,23,23,0.4),_transparent)] rounded-full blur-3xl pointer-events-none"></div>
+
+  <!-- Background Subtle Grid Design -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(128,128,128,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(128,128,128,0.03)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" style="mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 10%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 0%, #000 10%, transparent 100%);"></div>
+
+  <!-- Top Navigation & Language switcher panel -->
+  <header class="w-full max-w-md flex items-center justify-between z-10 min-h-[48px]">
+    <!-- Dynamic Back Button -->
+    <button id="backBtn" onclick="navigateBack()" class="hidden flex items-center gap-2 text-stone-400 hover:text-amber-400 bg-neutral-900/80 border border-stone-800 rounded-full px-4 py-2 text-sm font-outfit uppercase tracking-wider backdrop-blur-md hover:border-amber-500/25 transition-all duration-300">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      <span id="backText">Back</span>
+    </button>
+    <div id="headerSpacer"></div>
+
+    <!-- Quick language selector bar -->
+    <div id="quickLangSelect" class="hidden flex items-center gap-2 text-xs bg-neutral-900/60 border border-stone-800 rounded-full py-1.5 px-3 backdrop-blur-md">
+      <svg class="text-amber-500" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+      <button onclick="setLanguage('en')" id="enSpan" class="font-outfit transition-colors text-amber-400 font-medium">EN</button>
+      <span class="text-stone-700">|</span>
+      <button onclick="setLanguage('hi')" id="hiSpan" class="font-outfit transition-colors text-stone-500 hover:text-stone-300">हिंदी</button>
+    </div>
+  </header>
+
+  <!-- Core Interactive Premium Card Frame -->
+  <main class="w-full max-w-md my-auto py-6 z-10">
+    <div class="bg-neutral-900/80 rounded-2xl border border-amber-500/10 shadow-[0_24px_50px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl overflow-hidden relative p-8 md:p-10 transition-all duration-500">
+      
+      <!-- Luxury Geometric Overlay Corners -->
+      <div class="absolute top-0 left-0 w-8 h-8 border-t border-l border-amber-500/20"></div>
+      <div class="absolute top-0 right-0 w-8 h-8 border-t border-r border-amber-500/20"></div>
+      <div class="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-amber-500/20"></div>
+      <div class="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-amber-500/20"></div>
+
+      <!-- Brand Logo / Identity Header section -->
+      <div class="flex flex-col items-center mb-8 text-center">
+        <!-- Crown motif icon -->
+        <div class="mb-1 text-amber-500/60 flex items-center justify-center">
+          <svg class="animate-pulse" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/></svg>
+        </div>
+
+        <!-- Grand Rotational Crest Frame -->
+        <div class="relative flex items-center justify-center my-3">
+          <div class="absolute w-20 h-20 border border-amber-500/30 rounded-full animate-spin-slow"></div>
+          <div class="absolute w-18 h-18 border border-dashed border-amber-500/20 rounded-full"></div>
+          <div class="w-16 h-16 bg-neutral-950/90 rounded-full flex items-center justify-center border border-amber-500/40 relative shadow-inner">
+            <svg class="text-amber-400" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2v20"/><path d="m16 8-4-4-4 4"/><path d="m16 16-4 4-4-4"/></svg>
+          </div>
+        </div>
+
+        <!-- Restaurant Branding Title -->
+        <h1 id="restaurantName" class="font-display font-bold text-4xl tracking-wide bg-gradient-to-b from-amber-200 via-amber-300 to-amber-500 bg-clip-text text-transparent">
+          Jayka Restaurant
+        </h1>
+        
+        <p id="restaurantTagline" class="text-[10px] sm:text-xs text-amber-500/60 font-outfit uppercase tracking-[0.2em] font-light mt-1.5 max-w-[280px]">
+          A Symphony of Culinary Art & Heritage
+        </p>
+        
+        <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-amber-500/30 to-transparent mt-4"></div>
+      </div>
+
+      <!-- State Section 1: Lang Select -->
+      <div id="stepLanguage" class="space-y-6">
+        <div class="flex items-center justify-center gap-2 text-stone-300 text-sm font-outfit uppercase tracking-widest text-center mb-6">
+          <svg class="text-amber-500/80" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>Choose Language / भाषा</span>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <!-- English -->
+          <button onclick="setLanguage('en'); selectLangGo()" class="w-full flex items-center justify-between bg-neutral-950/60 hover:bg-neutral-900 border border-amber-500/20 hover:border-amber-400 font-outfit rounded-xl p-4 text-left transition-all duration-300 group cursor-pointer shadow-md">
+            <div>
+              <span class="block text-stone-100 font-medium tracking-wide">English</span>
+              <span class="text-[11px] text-stone-400">Dine-in experience walkthrough</span>
+            </div>
+            <span class="text-amber-500 font-mono text-sm group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+
+          <!-- Hindi -->
+          <button onclick="setLanguage('hi'); selectLangGo()" class="w-full flex items-center justify-between bg-neutral-950/60 hover:bg-neutral-900 border border-amber-500/20 hover:border-amber-400 font-outfit rounded-xl p-4 text-left transition-all duration-300 group cursor-pointer shadow-md">
+            <div>
+              <span class="block text-stone-100 font-medium tracking-wide">हिंदी</span>
+              <span class="text-[11px] text-stone-400">भोजन अनुभव प्रतिक्रिया द्वार</span>
+            </div>
+            <span class="text-amber-500 font-mono text-sm group-hover:translate-x-1 transition-transform">→</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- State Section 2: Choose Experience -->
+      <div id="stepExperience" class="hidden space-y-6">
+        <div class="text-center mb-8">
+          <p id="experienceMiniTitle" class="text-stone-400 text-xs sm:text-sm font-outfit uppercase tracking-widest mb-1">Your Feedback</p>
+          <h2 id="experienceQuestion" class="font-display font-medium text-2xl text-stone-100 leading-snug">How was your experience today?</h2>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <!-- Posititve Review -->
+          <button onclick="handleEnjoyed()" class="w-full flex items-center gap-4 bg-gradient-to-r from-amber-500/10 via-neutral-900 to-neutral-900 hover:from-amber-500/20 border border-amber-500/25 hover:border-amber-400/60 p-4 rounded-xl text-left transition-all duration-300 group cursor-pointer shadow-lg">
+            <div class="w-12 h-12 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+              😊
+            </div>
+            <div class="flex-1">
+              <span id="btnEnjoyedText" class="block text-stone-200 font-outfit text-md font-semibold tracking-wide group-hover:text-amber-300 transition-colors">I enjoyed my experience</span>
+              <span id="btnEnjoyedDesc" class="text-xs text-stone-400">Delighted with service and tastes</span>
+            </div>
+          </button>
+
+          <!-- Negative Feedback Redirect to Whatsapp -->
+          <button onclick="handleHaveFeedback()" class="w-full flex items-center gap-4 bg-neutral-950/60 hover:bg-neutral-900/40 border border-stone-800 hover:border-amber-500/20 p-4 rounded-xl text-left transition-all duration-300 group cursor-pointer shadow-inner">
+            <div class="w-12 h-12 rounded-lg bg-stone-900/90 border border-stone-800 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+              😔
+            </div>
+            <div class="flex-1">
+              <span id="btnFeedbackText" class="block text-stone-300 font-outfit text-md font-medium tracking-wide group-hover:text-stone-100 transition-colors">I have feedback</span>
+              <span id="btnFeedbackDesc" class="text-xs text-stone-500">Help us improve with suggestions</span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- State Section 3: Google Form Thank You Screen -->
+      <div id="stepCelebrate" class="hidden flex flex-col items-center text-center space-y-6">
+        <!-- Success Emblem decoration -->
+        <div class="relative">
+          <div class="w-16 h-16 bg-gradient-to-r from-amber-500/10 to-orange-500/10 border border-amber-400 rounded-full flex items-center justify-center text-amber-400 shadow-[0_0_25px_rgba(245,158,11,0.2)]">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <!-- Sparkles -->
+          <div class="absolute -top-1 -right-1 text-amber-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          </div>
+        </div>
+
+        <div>
+          <h2 id="thankYouTitle" class="font-display font-medium text-3xl text-stone-100 mb-3 tracking-wide">Thank You Generously</h2>
+          <p id="thankYouMessage" class="text-sm text-stone-400 leading-relaxed max-w-[320px] mx-auto">We are absolutely delighted that you enjoyed your dining experience with us today. Your patronage fuels our passion for fine hospitality.</p>
+        </div>
+
+        <!-- Google Form Trigger -->
+        <a id="googleButton" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 text-neutral-950 font-outfit uppercase tracking-widest font-semibold p-4 rounded-xl shadow-[0_12px_24px_-8px_rgba(245,158,11,0.4)] hover:shadow-[0_12px_30px_rgba(245,158,11,0.6)] hover:brightness-105 active:brightness-95 transition-all duration-300">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span id="googleButtonText" class="text-sm tracking-widest">Leave Google Review</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+
+        <span id="googleGuide" class="text-[10px] text-stone-500 uppercase tracking-widest block">Opens Google Review form in new page</span>
+
+        <button onclick="resetFlow()" id="startAgainText" class="mt-8 text-xs text-stone-400 hover:text-amber-400 transition-colors uppercase tracking-[0.15em] font-outfit">
+          ← Start Again
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Luxury Brand Footer & Credits -->
+  <footer class="w-full max-w-md text-center z-10 space-y-2">
+    <p id="footerText" class="text-[10px] text-stone-600 uppercase tracking-[0.25em] font-light">Jayka Restaurant • Pure Luxury Dining</p>
+    <span class="text-[9px] text-stone-700/60 font-sans block">Designed for Premium Dining Feedback • Multilingual Interface</span>
+    <div class="pt-2 border-t border-stone-900 w-24 mx-auto"></div>
+    
+    <div class="flex flex-col items-center gap-0.5 mt-1">
+      <p class="text-[11px] text-amber-500/50 font-outfit uppercase tracking-widest leading-normal">
+        Created by <span class="text-amber-400 font-semibold">Ashit Yadav</span>
+      </p>
+      
+      <a href="https://wa.me/916395533890" target="_blank" class="flex items-center gap-1 text-[11px] text-amber-500/50 hover:text-emerald-400 font-outfit uppercase tracking-widest transition-colors leading-normal group">
+        <svg class="text-emerald-500/80 group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>WhatsApp: <span class="text-amber-400 font-semibold font-mono">6395533890</span></span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- State & Language Translation Engine Logic -->
+  <script>
+    // Configuration setup
+    const GOOGLE_REVIEW_URL = "https://www.google.com/search?sxsrf=ANbL-n7io0da8ReKvPEqxBHvHhtDl2Q1VA:1780539892627&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOaYqI00pW8v4yTBiMizSrZTdf57N1K5Wfk_8F7iYJb1C30K7NCnlF9Onb3IWhH31LNLSb6FRZUWwqb_EHETm-ePQYWrhlk4dz0EXKnpHOjPEfH7SEQ%3D%3D&q=Jayka+Restaurant+Reviews&dpr=1#";
+    const WHATSAPP_NUMBER = "918755683883";
+    
+    const PRE_WRITTEN_MSG_EN = "Dear Jayka Restaurant Team,\n\nI would like to share my feedback and suggestions regarding my dining experience today:\n\n";
+    const PRE_WRITTEN_MSG_HI = "प्रिय जायका रेस्टोरेंट टीम,\n\nमैं आज अपने भोजन अनुभव के संबंध में अपनी प्रतिक्रिया और सुझाव साझा करना चाहता हूँ:\n\n";
+
+    // Application state
+    let currentStep = 'language';
+    let currentLang = 'en';
+
+    // Multilingual resources (matching app exactly)
+    const translations = {
+      en: {
+        welcome: "Jayka Restaurant",
+        tagline: "A Symphony of Culinary Art & Heritage",
+        howWasExperience: "How was your experience today?",
+        enjoyedButton: "I enjoyed my experience",
+        enjoyedDesc: "Delighted with service and tastes",
+        feedbackButton: "I have feedback",
+        feedbackDesc: "Help us improve with suggestions",
+        thankYouTitle: "Thank You Generously",
+        thankYouMessage: "We are absolutely delighted that you enjoyed your dining experience with us today. Your patronage fuels our passion for fine hospitality.",
+        leaveGoogleReview: "Leave Google Review",
+        googleGuideText: "Opens Google Review form in new page",
+        startAgain: "← Start Again",
+        back: "Back",
+        footerText: "Jayka Restaurant • Pure Luxury Dining"
+      },
+      hi: {
+        welcome: "जायका रेस्टोरेंट",
+        tagline: "पाक कला और भव्य विरासत का एक उत्कृष्ट समागम",
+        howWasExperience: "आज आपका अनुभव कैसा रहा?",
+        enjoyedButton: "😊 मुझे अपना अनुभव बहुत पसंद आया",
+        enjoyedDesc: "उत्कृष्ट भोजन और आदरपूर्ण सेवा",
+        feedbackButton: "😔 मेरे पास कुछ प्रतिक्रिया / सुझाव है",
+        feedbackDesc: "सुझाव देकर हमें सुधार करने में मदद करें",
+        thankYouTitle: "आपका बहुत-बहुत धन्यवाद!",
+        thankYouMessage: "हमें बेहद खुशी है कि आपको आज हमारे साथ आपका अनुभव पसंद आया। आपकी संतुष्टि ही हमारा सबसे बड़ा पुरस्कार है।",
+        leaveGoogleReview: "⭐ Leave Google Review",
+        googleGuideText: "गूगल समीक्षा प्रपत्र नए पृष्ठ पर खोलेगा",
+        startAgain: "← पुन: प्रारंभ करें",
+        back: "पीछे",
+        footerText: "जायका रेस्टोरेंट • विलासितापूर्ण भोजन का गंतव्य"
+      }
+    };
+
+    // Apply translations to UI elements dynamically
+    function applyTranslations() {
+      const t = translations[currentLang];
+      
+      document.getElementById('restaurantName').innerText = t.welcome;
+      document.getElementById('restaurantTagline').innerText = t.tagline;
+      document.getElementById('experienceQuestion').innerText = t.howWasExperience;
+      
+      document.getElementById('btnEnjoyedText').innerText = t.enjoyedButton;
+      document.getElementById('btnEnjoyedDesc').innerText = t.enjoyedDesc;
+      document.getElementById('btnFeedbackText').innerText = t.feedbackButton;
+      document.getElementById('btnFeedbackDesc').innerText = t.feedbackDesc;
+      
+      document.getElementById('thankYouTitle').innerText = t.thankYouTitle;
+      document.getElementById('thankYouMessage').innerText = t.thankYouMessage;
+      document.getElementById('googleButtonText').innerText = t.leaveGoogleReview;
+      document.getElementById('googleGuide').innerText = t.googleGuideText;
+      document.getElementById('startAgainText').innerText = t.startAgain;
+      document.getElementById('backText').innerText = t.back;
+      document.getElementById('footerText').innerText = t.footerText;
+
+      // Highlight active language button
+      if (currentLang === 'en') {
+        document.getElementById('enSpan').className = "font-outfit transition-colors text-amber-400 font-medium";
+        document.getElementById('hiSpan').className = "font-outfit transition-colors text-stone-500 hover:text-stone-300";
+      } else {
+        document.getElementById('enSpan').className = "font-outfit transition-colors text-stone-500 hover:text-stone-300";
+        document.getElementById('hiSpan').className = "font-outfit transition-colors text-amber-400 font-medium";
+      }
+    }
+
+    // Set Language controller
+    function setLanguage(lang) {
+      currentLang = lang;
+      applyTranslations();
+    }
+
+    // Handle language click progression
+    function selectLangGo() {
+      currentStep = 'experience';
+      document.getElementById('stepLanguage').classList.add('hidden');
+      document.getElementById('stepExperience').classList.remove('hidden');
+      
+      document.getElementById('backBtn').classList.remove('hidden');
+      document.getElementById('headerSpacer').classList.add('hidden');
+      document.getElementById('quickLangSelect').classList.remove('hidden');
+    }
+
+    // Path 1: Loved it flow
+    function handleEnjoyed() {
+      // Direct New Tab Redirect
+      window.open(GOOGLE_REVIEW_URL, '_blank');
+      
+      currentStep = 'celebrate';
+      document.getElementById('stepExperience').classList.add('hidden');
+      document.getElementById('stepCelebrate').classList.remove('hidden');
+      document.getElementById('googleButton').setAttribute('href', GOOGLE_REVIEW_URL);
+    }
+
+    // Path 2: Need improvement flow (Opens Direct WhatsApp)
+    function handleHaveFeedback() {
+      const template = currentLang === 'en' ? PRE_WRITTEN_MSG_EN : PRE_WRITTEN_MSG_HI;
+      const encodedMsg = encodeURIComponent(template);
+      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+      
+      // Instantly open direct whatsapp
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Navigation back tracking controller
+    function navigateBack() {
+      if (currentStep === 'experience') {
+        currentStep = 'language';
+        document.getElementById('stepExperience').classList.add('hidden');
+        document.getElementById('stepLanguage').classList.remove('hidden');
+        
+        document.getElementById('backBtn').classList.add('hidden');
+        document.getElementById('headerSpacer').classList.remove('hidden');
+        document.getElementById('quickLangSelect').classList.add('hidden');
+      } else if (currentStep === 'celebrate') {
+        currentStep = 'experience';
+        document.getElementById('stepCelebrate').classList.add('hidden');
+        document.getElementById('stepExperience').classList.remove('hidden');
+      }
+    }
+
+    // Start Again controller
+    function resetFlow() {
+      currentStep = 'language';
+      document.getElementById('stepCelebrate').classList.add('hidden');
+      document.getElementById('stepLanguage').classList.remove('hidden');
+      
+      document.getElementById('backBtn').classList.add('hidden');
+      document.getElementById('headerSpacer').classList.remove('hidden');
+      document.getElementById('quickLangSelect').classList.add('hidden');
+    }
+
+    // Initial load initializer
+    applyTranslations();
+  </script>
+</body>
+</html>
